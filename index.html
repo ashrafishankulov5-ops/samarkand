@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Путеводитель по Самарканду</title>
+  <meta name="description" content="Небольшой путеводитель по Самарканду: история города, главные памятники, маршрут на один день и местная кухня.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&amp;family=PT+Sans:ital,wght@0,400;0,700;1,400&amp;display=swap">
+  <style>
+    /* ГОЛОС     спокойный путеводитель для первого знакомства с городом
+       ЗАМЫСЕЛ   страница устроена как фасад медресе: кирпич, полосы кобальтовой майолики, картинки в стрельчатых нишах
+       КАРТИНКА  панорама Самарканда на рассвете; три памятника в арках-нишах; лепёшка-нон и пиала чая
+       ЦВЕТ      обожжённый кирпич, кобальт, бирюза куполов, немного шафрана
+       ШРИФТ     El Messiri для заголовков, PT Sans для текста
+       СЕТКА     заголовок над панорамой; две колонки на ноутбуке, одна колонка на телефоне */
+
+    :root {
+      --paper: #fffdf8;
+      --sand: #efdcb6;
+      --sand-light: #f8efdc;
+      --ink: #1b2235;
+      --muted: #4a5163;
+      --cobalt: #1c4ca0;
+      --cobalt-dark: #12357a;
+      --turquoise: #1aa3b5;
+      --saffron: #ffcf5c;
+      --sky: #d5ebf1;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "PT Sans", "Segoe UI", Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 {
+      margin: 0 0 0.5em;
+      font-family: "El Messiri", Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--cobalt-dark);
+    }
+    h1 { font-size: clamp(3.5rem, 11vw, 7rem); line-height: 1; }
+    h2 { font-size: clamp(2rem, 4.5vw, 2.75rem); }
+    h3 { font-size: 1.5rem; }
+    p { margin: 0 0 1em; }
+    a { color: var(--cobalt); text-underline-offset: 0.2em; }
+    a:hover { color: var(--cobalt-dark); text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px); }
+    .band { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+    .two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    /* Ссылка для перехода с клавиатуры сразу к содержанию */
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      z-index: 10;
+      padding: 0.75rem 1rem;
+      background-color: var(--paper);
+      color: var(--cobalt-dark);
+      font-weight: 700;
+    }
+    .skip:focus { top: 0; }
+
+    /* Шапка */
+    .top { background-color: var(--cobalt); color: #fff; }
+    .top::after {
+      content: "";
+      display: block;
+      height: 12px;
+      background: var(--cobalt-dark) url("images/tiles.svg") repeat-x left center;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 2rem;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: "El Messiri", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .menu { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+    .menu a {
+      display: inline-block;
+      padding: 0.6rem 0;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+    }
+    .menu a:hover { color: #fff; border-bottom-color: var(--saffron); }
+    .top a:focus-visible, .route a:focus-visible, .foot a:focus-visible { outline-color: var(--saffron); }
+
+    /* Первый экран: название и панорама */
+    .hero {
+      background-color: var(--sky);
+      background-image: linear-gradient(180deg, #c3e3ee 0%, #f5e6c6 80%);
+      padding-top: clamp(2rem, 5vw, 4rem);
+    }
+    .hero-text {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+      gap: 1rem 3rem;
+      align-items: end;
+    }
+    .hero h1 { margin: 0; }
+    .lead { margin: 0 0 0.75rem; font-size: 1.25rem; }
+    .skyline {
+      width: 100%;
+      height: clamp(220px, 34vw, 480px);
+      object-fit: cover;
+      object-position: 50% 100%;
+      margin-top: clamp(0.5rem, 2vw, 1.5rem);
+    }
+
+    /* История */
+    .history { background-color: var(--paper); }
+    .prose p { max-width: 38em; }
+    .dates-box {
+      background-color: var(--sand-light);
+      border: 1px solid #e6d2a9;
+      border-radius: 12px;
+      padding: 1.5rem 1.5rem 0.5rem;
+    }
+    .dates { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 1.25rem; margin: 0; }
+    .dates dt {
+      font-family: "El Messiri", Georgia, serif;
+      font-size: 1.375rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--cobalt);
+      white-space: nowrap;
+    }
+    .dates dd { margin: 0 0 1rem; }
+
+    /* Памятники: карточки-ниши */
+    .sights { background-color: var(--sand); }
+    .intro { max-width: 42em; font-size: 1.125rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.25rem, 3vw, 2rem);
+      margin-top: 2rem;
+    }
+    .card { background-color: var(--paper); border-radius: 16px; padding: 1rem 1.25rem 1.25rem; }
+    .card img { width: 100%; margin-bottom: 1rem; }
+    .card h3 { margin-bottom: 0.4rem; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Маршрут: линия остановок */
+    .route { background-color: var(--cobalt); color: #fff; }
+    .route h2 { color: #fff; }
+    .route p { max-width: 32em; }
+    .stops { margin: 0; padding: 0 0 0 2.75rem; }
+    .stops li { padding: 0 0 1.1rem 1rem; border-left: 2px dashed rgba(255, 255, 255, 0.5); }
+    .stops li:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .stops li::marker { color: var(--saffron); font-family: "El Messiri", Georgia, serif; font-size: 1.375rem; font-weight: 700; }
+    .stops strong { display: block; font-size: 1.1875rem; }
+
+    /* Кухня */
+    .food { background-color: var(--paper); }
+    .food .two { align-items: center; }
+    .non { margin: 0; }
+    .non img { border-radius: 16px; }
+    .non figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.9375rem; }
+    .dishes { margin: 0; padding-left: 1.25rem; }
+    .dishes li { margin-bottom: 0.6rem; }
+    .dishes li::marker { color: var(--turquoise); }
+
+    /* Ссылки и подвал */
+    .links { background-color: var(--sand-light); }
+    .sources { margin: 0; padding-left: 1.25rem; }
+    .sources li { margin-bottom: 0.6rem; }
+    .foot { background-color: var(--cobalt-dark); color: #fff; padding-bottom: 2rem; }
+    .foot::before {
+      content: "";
+      display: block;
+      height: 12px;
+      margin-bottom: 2rem;
+      background: var(--cobalt) url("images/tiles.svg") repeat-x left center;
+    }
+    .foot p { margin: 0 0 0.5rem; }
+    .foot a { color: #fff; }
+
+    /* Планшет: карточки становятся строками «картинка + текст» */
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: minmax(0, 1fr); }
+      .card {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        grid-template-rows: auto auto 1fr;
+        column-gap: 1.5rem;
+      }
+      .card img { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+      .card h3, .card p { grid-column: 2; }
+    }
+    /* Телефон: всё в одну колонку */
+    @media (max-width: 760px) {
+      .two, .hero-text { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .card { display: block; }
+      .card img { margin-bottom: 1rem; }
+      .menu { gap: 0 0.9rem; }
+      .menu a { font-size: 0.9375rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к основному содержанию</a>
+
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><img src="images/favicon.svg" alt="" width="32" height="32">Самарканд</div>
+      <nav aria-label="Разделы страницы">
+        <ul class="menu">
+          <li><a href="#history">История</a></li>
+          <li><a href="#sights">Памятники</a></li>
+          <li><a href="#route">Маршрут</a></li>
+          <li><a href="#food">Кухня</a></li>
+          <li><a href="#links">Ссылки</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Первый экран -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-text">
+        <h1 id="page-title">Самарканд</h1>
+        <p class="lead">Жемчужина Великого шёлкового пути. Городу три тысячи лет: здесь стоят бирюзовые купола эпохи Тимуридов, сияют мозаики Регистана и пекут лепёшки, которыми славится весь Восток.</p>
+      </div>
+      <img class="skyline" src="images/skyline.svg" alt="Иллюстрация: панорама Самарканда на рассвете — купола, порталы медресе и минареты" width="1600" height="560">
+    </section>
+
+    <!-- История -->
+    <section id="history" class="band history" aria-labelledby="history-title">
+      <div class="wrap two">
+        <div class="prose">
+          <h2 id="history-title">Город на перекрёстке культур</h2>
+          <p>Самарканд вырос в долине реки Зеравшан, на холме Афрасиаб. Греки называли его Маракандой: в 329 году до нашей эры город взял Александр Македонский. Позже через Самарканд шли караваны Великого шёлкового пути, а вместе с шёлком, бумагой и пряностями — идеи, ремёсла и религии.</p>
+          <p>В 1370 году Амир Темур сделал Самарканд столицей своего государства и собрал здесь лучших мастеров. При его внуке Улугбеке город стал центром науки: в медресе преподавали математику и астрономию, а астрономы обсерватории Улугбека составили каталог 1018 звёзд.</p>
+          <p>В 2001 году ЮНЕСКО включило исторический Самарканд в Список всемирного наследия под названием «Самарканд — перекрёсток культур».</p>
+        </div>
+        <aside class="dates-box" aria-labelledby="dates-title">
+          <h3 id="dates-title">Пять дат</h3>
+          <dl class="dates">
+            <dt>329 до н. э.</dt>
+            <dd>Мараканду берёт Александр Македонский.</dd>
+            <dt>1370</dt>
+            <dd>Амир Темур делает Самарканд своей столицей.</dd>
+            <dt>1420</dt>
+            <dd>Улугбек завершает медресе на площади Регистан.</dd>
+            <dt>2001</dt>
+            <dd>Исторический центр входит в Список всемирного наследия ЮНЕСКО.</dd>
+            <dt>2025</dt>
+            <dd>Возраст города официально установлен в 3000 лет — на 250 лет больше, чем считалось раньше.</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Памятники -->
+    <section id="sights" class="band sights" aria-labelledby="sights-title">
+      <div class="wrap">
+        <h2 id="sights-title">Три жемчужины Самарканда</h2>
+        <p class="intro">Голубые купола видны почти из любой точки старого города. Начните знакомство с этих трёх ансамблей — у каждого своя эпоха и свой характер.</p>
+        <div class="cards">
+          <article class="card">
+            <img src="images/registan.svg" alt="Иллюстрация: портал медресе со стрельчатой аркой, звёздами и двумя минаретами" width="600" height="720">
+            <h3>Площадь Регистан</h3>
+            <p>Главную площадь города с трёх сторон обрамляют медресе. Первым построили медресе Улугбека (1417–1420), напротив встал Шердор (1619–1636), а между ними — Тилля-Кари (1646–1660), чьё название означает «позолоченное».</p>
+            <p>На портале Шердора — львы, похожие на тигров, с солнцем на спине: живые существа редко встречаются в исламском декоре.</p>
+          </article>
+          <article class="card">
+            <img src="images/gur-emir.svg" alt="Иллюстрация: мавзолей с ребристым бирюзовым куполом на высоком синем барабане" width="600" height="720">
+            <h3>Мавзолей Гур-Эмир</h3>
+            <p>«Гробница эмира» — усыпальница Амира Темура и его потомков, среди которых и Улугбек. Строить её начали в 1403 году в память о внуке Темура Мухаммад-Султане.</p>
+            <p>Восьмигранное здание увенчано ребристым куполом на высоком барабане, а внутри — панели из оникса и сине-золотая роспись.</p>
+          </article>
+          <article class="card">
+            <img src="images/shah-i-zinda.svg" alt="Иллюстрация: лестница между мавзолеями в синей мозаике ведёт к порталу с куполом" width="600" height="720">
+            <h3>Некрополь Шахи-Зинда</h3>
+            <p>Узкая улица мавзолеев, покрытых синей и бирюзовой майоликой. Отдельные захоронения относятся к XI веку, но большинство построек — XIV–XV веков.</p>
+            <p>Название значит «живой царь»: по преданию, Кусам ибн Аббас, двоюродный брат пророка Мухаммада, спасся от врагов в колодце и обрёл там вечную жизнь.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Маршрут -->
+    <section id="route" class="band route" aria-labelledby="route-title">
+      <div class="wrap two">
+        <div>
+          <h2 id="route-title">Маршрут на один день</h2>
+          <p>Главные памятники выстроились почти по одной линии — с юго-запада на северо-восток. Первые пять остановок легко обойти пешком, а к обсерватории удобнее подъехать на такси.</p>
+        </div>
+        <ol class="stops">
+          <li><strong>Мавзолей Гур-Эмир</strong> Начните утро с усыпальницы Тимуридов.</li>
+          <li><strong>Площадь Регистан</strong> Загляните во дворы медресе: в бывших кельях работают мастерские и лавки.</li>
+          <li><strong>Мечеть Биби-Ханым</strong> При Темуре — крупнейшая мечеть Центральной Азии.</li>
+          <li><strong>Сиабский базар</strong> Сухофрукты, орехи, халва и горячие лепёшки.</li>
+          <li><strong>Некрополь Шахи-Зинда</strong> Поднимитесь по лестнице к самым древним мавзолеям.</li>
+          <li><strong>Обсерватория Улугбека</strong> Под землёй сохранилась дуга гигантского секстанта.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Кухня -->
+    <section id="food" class="band food" aria-labelledby="food-title">
+      <div class="wrap two">
+        <figure class="non">
+          <img src="images/non.svg" alt="Иллюстрация: круглая лепёшка с узором из наколов на синей скатерти, рядом пиала чая" width="800" height="600">
+          <figcaption>Самаркандский нон, зелёный чай, курага и миндаль</figcaption>
+        </figure>
+        <div>
+          <h2 id="food-title">Вкус Самарканда</h2>
+          <p>Говорят, настоящую самаркандскую лепёшку не испечь больше нигде. По легенде, бухарский хан увёз к себе лучшего самаркандского пекаря, но хлеб не удался: не хватило самаркандского воздуха.</p>
+          <ul class="dishes">
+            <li><strong>Нон</strong> — плотная лепёшка из тандыра с узором, который пекарь ставит штампом-чекичем.</li>
+            <li><strong>Самаркандский плов</strong> — его не перемешивают: рис, морковь и крупные куски мяса подают слоями.</li>
+            <li><strong>Самса</strong> — пирожки с мясом и луком, которые пекут на стенках тандыра.</li>
+            <li><strong>Зелёный чай</strong> — пиала чая начинает и завершает любую трапезу.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Внешние ссылки -->
+    <section id="links" class="band links" aria-labelledby="links-title">
+      <div class="wrap">
+        <h2 id="links-title">Узнать больше</h2>
+        <ul class="sources">
+          <li><a href="https://whc.unesco.org/en/list/603" hreflang="en">«Самарканд — перекрёсток культур»</a> — страница объекта на сайте Центра всемирного наследия ЮНЕСКО (на английском)</li>
+          <li><a href="https://ru.wikipedia.org/wiki/Самарканд">Самарканд</a> — статья в Википедии</li>
+          <li><a href="https://bigenc.ru/c/observatoriia-ulugbeka-3a09be">Обсерватория Улугбека</a> — статья в Большой российской энциклопедии</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Финальный проект по HTML5, 2026 год. Все иллюстрации нарисованы для этой страницы в формате SVG.</p>
+      <p><a href="#main">Наверх</a></p>
+    </div>
+  </footer>
+</body>
+</html>
