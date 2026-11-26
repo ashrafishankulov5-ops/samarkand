@@ -121,14 +121,16 @@
       background-image: linear-gradient(180deg, #c3e3ee 0%, #f5e6c6 80%);
       padding-top: clamp(2rem, 5vw, 4rem);
     }
+    /* Название и вводный текст стоят в ряд; если места мало, текст переносится под название */
     .hero-text {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
       gap: 1rem 3rem;
-      align-items: end;
     }
     .hero h1 { margin: 0; }
-    .lead { margin: 0 0 0.75rem; font-size: 1.25rem; }
+    .lead { flex: 1 1 22rem; max-width: 30rem; margin: 0 0 0.75rem; font-size: 1.25rem; }
     .skyline {
       width: 100%;
       height: clamp(220px, 34vw, 480px);
@@ -220,7 +222,7 @@
     }
     /* Телефон: всё в одну колонку */
     @media (max-width: 760px) {
-      .two, .hero-text { grid-template-columns: minmax(0, 1fr); }
+      .two { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 560px) {
       .card { display: block; }
