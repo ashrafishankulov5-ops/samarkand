@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Самарканд — главная</title>
+  <meta name="description" content="Путеводитель по Самарканду: история города, главные памятники, кухня и ремёсла.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&amp;family=PT+Sans:ital,wght@0,400;0,700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ссылка видна только при фокусе с клавиатуры (клавиша Tab) -->
+  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <div class="brand"><img src="images/favicon.svg" alt="" width="44" height="44">Самарканд</div>
+      <nav aria-label="Основное меню">
+        <ul class="menu">
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="sights.html">Что посмотреть</a></li>
+          <li><a href="taste.html">Вкус и ремёсла</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Самарканд — город голубых куполов</h1>
+      <p class="lead">Три тысячи лет истории, мозаики Регистана, звёзды Улугбека и самый знаменитый хлеб Востока. Небольшой путеводитель для первого знакомства с городом.</p>
+      <img class="hero-image" src="images/skyline.svg" alt="Иллюстрация: панорама Самарканда на рассвете — купола, порталы медресе и минареты" width="1600" height="560">
+    </section>
+
+    <section class="reasons" aria-labelledby="reasons-title">
+      <h2 id="reasons-title">Почему стоит приехать</h2>
+      <ul class="reason-list">
+        <li class="reason">
+          <h3><span class="figure">3000</span> лет истории</h3>
+          <p>В 2025 году возраст города официально установили в три тысячи лет — на 250 лет больше прежней оценки.</p>
+        </li>
+        <li class="reason">
+          <h3><span class="figure">2001</span> год — наследие ЮНЕСКО</h3>
+          <p>Исторический центр внесён в Список всемирного наследия под названием «Самарканд — перекрёсток культур».</p>
+        </li>
+        <li class="reason">
+          <h3><span class="figure">1018</span> звёзд Улугбека</h3>
+          <p>Столько звёзд описали в каталоге астрономы обсерватории, которую построил внук Амира Темура.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title">С чего начать</h2>
+      <div class="next-links">
+        <a class="next-card" href="sights.html"><strong>Что посмотреть</strong> Пять памятников — от Регистана до обсерватории Улугбека</a>
+        <a class="next-card" href="taste.html"><strong>Вкус и ремёсла</strong> Нон, плов, вышивка сюзане и керамика с надписями</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Финальный проект курса «Введение в CSS3», 2026 год. Все иллюстрации нарисованы для этого сайта в формате SVG.</p>
+  </footer>
+</body>
+</html>

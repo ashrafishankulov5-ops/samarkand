@@ -1,0 +1,478 @@
+/* Финальный проект «Введение в CSS3»: сайт о Самарканде из трёх страниц.
+   Цвета — майолика Самарканда: кобальт, бирюза куполов, обожжённый кирпич и шафран.
+   Комментарии «П. N» показывают, где выполнен соответствующий пункт задания. */
+
+:root {
+  --paper: #fffdf8;
+  --sand: #efdcb6;
+  --sand-light: #f8efdc;
+  --ink: #1b2235;
+  --muted: #4a5163;
+  --cobalt: #1c4ca0;
+  --cobalt-dark: #12357a;
+  --turquoise: #1aa3b5;
+  --saffron: #ffcf5c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* якорь #main-content не прячется под липкой шапкой */
+}
+
+body {
+  margin: 0;
+  background-color: var(--sand-light);
+  color: var(--ink);
+  font-family: "PT Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  font-family: "El Messiri", Georgia, "Times New Roman", serif;
+  line-height: 1.15;
+  color: var(--cobalt-dark);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--cobalt);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 3px;
+}
+
+/* П. 3. Ссылка «Перейти к основному содержанию»: спрятана за верхним краем окна
+   (position: absolute) и выезжает, только когда получает фокус (:focus) */
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--saffron);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Шапка остаётся наверху при прокрутке */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--cobalt);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(11, 36, 84, 0.25);
+}
+
+.site-header::after {
+  content: "";
+  display: block;
+  height: 10px;
+  background: var(--cobalt-dark) url("../images/tiles.svg") repeat-x left center;
+}
+
+/* П. 7. Flex: логотип и меню в одну строку, при нехватке места меню переносится */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem clamp(16px, 4vw, 40px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "El Messiri", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* П. 4 и 7. Навигация: flex-список, «таблетки» со скруглением, золотая черта
+   плавно вырастает под пунктом при наведении и отмечает текущую страницу */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  position: relative;
+  display: block;
+  padding: 0.6rem 1rem 0.75rem;
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+/* Золотая черта под пунктом: псевдоэлемент, который растягивается от центра */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 6px;
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--saffron);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  background-color: var(--cobalt-dark);
+}
+
+.menu a:hover::after,
+.menu a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.site-header a:focus-visible,
+.next-card:focus-visible {
+  outline-color: var(--saffron);
+}
+
+/* П. 5. Модель box для ВСЕХ изображений: рамка, внутренний отступ и скругление */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 3px solid var(--turquoise);
+  padding: 6px;
+  border-radius: 18px;
+  background-color: var(--paper);
+}
+
+.brand img {
+  border-width: 2px;
+  border-color: var(--saffron);
+  padding: 3px;
+  border-radius: 50%;
+  background-color: var(--cobalt-dark);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(16px, 4vw, 40px) 4rem;
+}
+
+.intro {
+  max-width: 44em;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+/* Главная: первый экран */
+.hero {
+  text-align: center;
+}
+
+.hero h1 {
+  max-width: 15em;
+  margin: 0 auto 0.4em;
+}
+
+.lead {
+  max-width: 40em;
+  margin: 0 auto 2rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+/* Панорама в раме: небо рисуется фоном внутри рамки */
+.hero-image {
+  width: 100%;
+  padding: 8px;
+  border-width: 4px;
+  border-color: var(--cobalt);
+  border-radius: 28px;
+  background: linear-gradient(180deg, #c3e3ee, #f5e6c6) content-box, #ffffff;
+  box-shadow: 0 18px 40px rgba(11, 36, 84, 0.18);
+}
+
+/* П. 6. Grid: три колонки карточек «Почему стоит приехать» */
+.reasons {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.reason-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reason {
+  padding: 1.5rem;
+  background-color: var(--paper);
+  border: 2px solid var(--sand);
+  border-radius: 20px;
+}
+
+.figure {
+  display: block;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--cobalt);
+}
+
+.reason p {
+  margin-bottom: 0;
+}
+
+/* Flex: две большие ссылки «С чего начать» */
+.next {
+  margin-top: 3rem;
+}
+
+.next-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.next-card {
+  flex: 1 1 18rem;
+  display: block;
+  padding: 1.5rem 1.75rem;
+  border-radius: 20px;
+  background-color: var(--cobalt);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.next-card strong {
+  display: block;
+  font-family: "El Messiri", Georgia, serif;
+  font-size: 1.5rem;
+}
+
+/* П. 8. Hover: карточка приподнимается, отбрасывает тень и темнеет */
+.next-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(11, 36, 84, 0.3);
+  background-color: var(--cobalt-dark);
+}
+
+/* П. 6. Grid: памятники в две колонки */
+.monuments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.monument {
+  padding: 1.25rem 1.25rem 1.5rem;
+  background-color: var(--paper);
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(11, 36, 84, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.monument img {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-color: var(--sand);
+  transition: border-color 0.35s ease, border-radius 0.45s ease;
+}
+
+.monument p {
+  margin-bottom: 0;
+}
+
+/* П. 9. nth-child: пятая карточка (обсерватория) растягивается на обе колонки */
+.monument:nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+/* П. 8. Hover: карточка поднимается, а верх картинки превращается в арку */
+.monument:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 36px rgba(11, 36, 84, 0.18);
+}
+
+.monument:hover img {
+  border-color: var(--cobalt);
+  border-radius: 50% 50% 18px 18px / 22% 22% 18px 18px;
+}
+
+/* П. 7. Flex: галерея «Вкус и ремёсла» с переносом на новые строки */
+.crafts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.craft {
+  flex: 1 1 15rem;
+  max-width: 17.5rem;
+  margin: 0;
+  text-align: center;
+}
+
+.craft img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-color: var(--saffron);
+  transition: transform 0.4s ease, border-radius 0.5s ease;
+}
+
+/* П. 9. nth-child: нечётные картинки — в форме арки, чётные — круглые */
+.craft:nth-child(odd) img {
+  border-radius: 50% 50% 18px 18px / 38% 38% 18px 18px;
+}
+
+.craft:nth-child(even) img {
+  border-color: var(--turquoise);
+  border-radius: 50%;
+}
+
+/* П. 8. Hover: картинка поворачивается, увеличивается и меняет форму */
+.craft:hover img {
+  border-radius: 18px;
+  transform: rotate(-3deg) scale(1.04);
+}
+
+.craft figcaption {
+  margin-top: 1rem;
+}
+
+.craft figcaption strong {
+  display: block;
+  font-family: "El Messiri", Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--cobalt-dark);
+}
+
+.where {
+  max-width: 44em;
+  margin: 3rem auto 0;
+  padding: 1.5rem 2rem;
+  background-color: var(--paper);
+  border: 2px dashed var(--turquoise);
+  border-radius: 20px;
+}
+
+.where ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.where li {
+  margin-bottom: 0.5rem;
+}
+
+/* Подвал */
+.site-footer {
+  padding: 0 1rem 2rem;
+  background-color: var(--cobalt-dark);
+  color: #ffffff;
+  text-align: center;
+}
+
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 10px;
+  margin: 0 -1rem 2rem;
+  background: var(--cobalt) url("../images/tiles.svg") repeat-x left center;
+}
+
+.site-footer p {
+  max-width: 44em;
+  margin: 0 auto;
+}
+
+/* Планшет и телефон */
+@media (max-width: 860px) {
+  .reason-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .monuments {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .bar,
+  .menu {
+    justify-content: center;
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+}
+
+/* Для тех, кто отключил анимацию в системе */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .menu a,
+  .menu a::after,
+  .next-card,
+  .monument,
+  .monument img,
+  .craft img {
+    transition: none;
+  }
+}
