@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фотогалерея Самарканда</title>
+  <link rel="stylesheet" href="css/gallery.css">
+  <script src="js/gallery.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Фотогалерея Самарканда</h1>
+
+    <!-- Большой блок: сюда при наведении выводятся картинка и её подпись (alt) -->
+    <div id="image">Наведите курсор на изображение ниже, чтобы отобразить его здесь</div>
+
+    <!-- Миниатюры: при наведении вызывается upDate(this), при уходе мыши — unDo() -->
+    <div class="thumbs">
+      <img class="preview" alt="Площадь Регистан: портал медресе Улугбека" src="images/registan.svg" width="600" height="720" onmouseover="upDate(this)" onmouseout="unDo()">
+      <img class="preview" alt="Мавзолей Гур-Эмир с ребристым бирюзовым куполом" src="images/gur-emir.svg" width="600" height="720" onmouseover="upDate(this)" onmouseout="unDo()">
+      <img class="preview" alt="Некрополь Шахи-Зинда: улица мавзолеев" src="images/shah-i-zinda.svg" width="600" height="720" onmouseover="upDate(this)" onmouseout="unDo()">
+      <img class="preview" alt="Мечеть Биби-Ханым и её огромный портал" src="images/bibi-khanym.svg" width="600" height="720" onmouseover="upDate(this)" onmouseout="unDo()">
+    </div>
+  </main>
+
+  <footer>
+    <p class="note">Иллюстрации нарисованы для этой галереи в формате SVG.</p>
+  </footer>
+</body>
+</html>
