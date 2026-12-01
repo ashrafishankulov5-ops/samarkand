@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доступная фотогалерея Самарканда</title>
+  <link rel="stylesheet" href="css/gallery.css">
+  <script src="js/gallery.js"></script>
+</head>
+<body onload="addTabFocus()">
+  <!-- 8. Слушатель onload: после загрузки страницы addTabFocus() добавит миниатюрам tabindex -->
+  <header class="top">
+    <h1>Фотогалерея Самарканда</h1>
+  </header>
+
+  <main class="gallery">
+    <!-- Большая рамка: сюда выводятся картинка и подпись (alt) выбранной миниатюры -->
+    <div id="image">Наведите курсор на миниатюру или выберите её клавишей Tab, чтобы увидеть её здесь</div>
+
+    <div class="side">
+      <h2>Как смотреть</h2>
+      <ul class="how">
+        <li><strong>Мышью:</strong> наведите курсор на миниатюру.</li>
+        <li><strong>С клавиатуры:</strong> Tab — следующая миниатюра, Shift+Tab — предыдущая.</li>
+      </ul>
+
+      <!-- 6. Мышь: onmouseover / onmouseleave; клавиатура: onfocus / onblur — те же функции -->
+      <div class="thumbs">
+        <img class="preview" src="images/registan.svg" width="600" height="720"
+             alt="Площадь Регистан: портал медресе Улугбека с двумя минаретами"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" src="images/gur-emir.svg" width="600" height="720"
+             alt="Мавзолей Гур-Эмир с ребристым бирюзовым куполом"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" src="images/shah-i-zinda.svg" width="600" height="720"
+             alt="Некрополь Шахи-Зинда: лестница среди мавзолеев в синей майолике"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" src="images/bibi-khanym.svg" width="600" height="720"
+             alt="Мечеть Биби-Ханым: огромный портал и бирюзовый купол"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" src="images/observatory.svg" width="1200" height="600"
+             alt="Обсерватория Улугбека под звёздным небом"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <img class="preview" src="images/suzani.svg" width="600" height="600"
+             alt="Вышивка сюзане с красными розетками и зелёными побегами"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Финальный проект курса «Интерактивное программирование на JavaScript», 2026 год. Иллюстрации нарисованы для этой галереи в формате SVG.</p>
+  </footer>
+</body>
+</html>

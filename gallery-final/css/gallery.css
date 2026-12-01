@@ -1,0 +1,137 @@
+/* Доступная фотогалерея Самарканда.
+   На широком экране большая рамка слева, миниатюры справа — при переходе клавишей Tab
+   обе части остаются на экране. На телефоне всё идёт в одну колонку. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f8efdc;
+  color: #1b2235;
+  font-family: "PT Sans", "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.top {
+  padding: 2rem 1rem 0.5rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.4rem;
+  color: #12357a;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  color: #12357a;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 575px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* Большая рамка. Тёмно-синий фон держит контраст текста, пока картинки нет;
+   внутренняя тень затемняет низ, где стоит подпись */
+#image {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 575 / 650;
+  padding: 1.25rem;
+  border: 5px solid #12357a;
+  border-radius: 18px;
+  background-color: #12357a;
+  background-image: none; /* картинку подставляет upDate(), unDo() снова убирает её */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 -150px 90px -60px rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.how {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+}
+
+.how li {
+  margin-bottom: 0.35rem;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border: 6px solid #12357a;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.preview:hover,
+.preview:focus {
+  transform: translateY(-4px);
+  border-color: #e0a526;
+}
+
+/* Заметная рамка фокуса для тех, кто листает галерею клавиатурой */
+.preview:focus {
+  outline: 4px solid #12357a;
+  outline-offset: 3px;
+}
+
+footer {
+  padding: 0 1rem 2rem;
+  color: #4a5163;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #image {
+    max-width: 575px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview {
+    transition: none;
+  }
+}
