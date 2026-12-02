@@ -1,0 +1,86 @@
+/* =============================================================
+   Colors! - Responsive Design homework
+   Mobile first: the rules at the top are the phone view
+   (one div per row). Two media queries at the bottom change it:
+     772px and wider -> tablet view        (2 divs per row)
+     998px and wider -> large screen view  (3 divs per row)
+   ============================================================= */
+
+body {
+    background-color: #dedede;
+}
+
+h1 {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+}
+
+a {
+    color: #000;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+
+p {
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+}
+
+img {
+    width: 100%;
+}
+
+p {
+    text-align: center;
+}
+
+/* Centers the row of color divs; the instruction list stays left-aligned */
+main {
+    text-align: center;
+}
+
+ul {
+    text-align: left;
+}
+
+/* ---------- Phone view (default): one div per row ---------- */
+
+div img {
+    width: 150px;
+    height: 150px;
+    display: block;
+    margin: auto;
+    object-fit: cover;      /* crops instead of stretching non-square images */
+}
+
+div {
+    display: block;         /* a block div takes the whole row */
+    margin: 5px;
+    padding: 2px;
+}
+
+/* ---------- Media query #1: tablet view, 772px and wider ---------- */
+
+@media screen and (min-width: 772px) {
+    div {
+        display: inline-block;  /* needed so the divs can sit side by side */
+        width: 45%;             /* 45% of the page width: 2 divs per row */
+        vertical-align: top;
+    }
+
+    div img {
+        width: 100%;            /* the image fills its div (stays inside it) */
+        height: auto;
+        aspect-ratio: 1 / 1;    /* square tile, like on the phone */
+        max-height: 30vh;       /* no taller than 30% of the viewport height */
+    }
+}
+
+/* ---------- Media query #2: large screen view, 998px and wider ---------- */
+
+@media screen and (min-width: 998px) {
+    div {
+        width: 30%;             /* 30% of the page width: 3 divs per row */
+    }
+}
