@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Six websites from the Web Design for Everybody specialization: HTML, CSS, JavaScript and responsive design.">
+  <title>Projects — Samarkand in Code</title>
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&amp;family=PT+Sans:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="64" height="64"> Samarkand in Code</a>
+      <button class="icon-button theme-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        <span class="visually-hidden">Dark theme</span>
+      </button>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7H20M4 12H20M4 17H20"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <h1>Projects</h1>
+    <p class="intro">Six websites from the four courses of the specialization. Most of them are in Russian and about Samarkand. Choose a skill to filter the list, or click a screenshot to see it larger.</p>
+
+    <div class="filters" role="group" aria-label="Filter projects by skill" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="html" aria-pressed="false">HTML</button>
+      <button type="button" data-filter="css" aria-pressed="false">CSS</button>
+      <button type="button" data-filter="js" aria-pressed="false">JavaScript</button>
+      <button type="button" data-filter="responsive" aria-pressed="false">Responsive</button>
+      <p class="filter-status" role="status">Showing all 6 projects</p>
+    </div>
+
+    <div class="cards projects-grid">
+      <article class="card" data-tags="html">
+        <a class="card-media preview" href="images/projects/samarkand-1280.jpg" data-title="Samarkand Page" data-site="https://ashrafishankulov5-ops.github.io/samarkand/" aria-label="Enlarge the screenshot of Samarkand Page">
+          <img src="images/projects/samarkand-640.jpg" alt="Screenshot of the Samarkand Page site" width="640" height="400" loading="lazy">
+        </a>
+        <div class="card-body">
+          <p class="card-course">Introduction to HTML5</p>
+          <h2>Samarkand Page</h2>
+          <p>My first web page: a short guide to the city with semantic HTML5 sections, lists, images and links.</p>
+          <p class="card-course">HTML</p>
+          <a class="card-link" href="https://ashrafishankulov5-ops.github.io/samarkand/">View site<span class="visually-hidden">: Samarkand Page</span> <span aria-hidden="true">»</span></a>
+        </div>
+      </article>
+      <article class="card" data-tags="css">
+        <a class="card-media preview" href="images/projects/sights-taste-1280.jpg" data-title="Sights &amp; Taste" data-site="https://ashrafishankulov5-ops.github.io/samarkand/css-final/" aria-label="Enlarge the screenshot of Sights &amp; Taste">
+          <img src="images/projects/sights-taste-640.jpg" alt="Screenshot of the Sights &amp; Taste site" width="640" height="400" loading="lazy">
+        </a>
+        <div class="card-body">
+          <p class="card-course">Introduction to CSS3</p>
+          <h2>Sights &amp; Taste</h2>
+          <p>Three pages with one style sheet: a skip link, grid and flexbox layouts, hover effects and nth-child.</p>
+          <p class="card-course">CSS</p>
+          <a class="card-link" href="https://ashrafishankulov5-ops.github.io/samarkand/css-final/">View site<span class="visually-hidden">: Sights &amp; Taste</span> <span aria-hidden="true">»</span></a>
+        </div>
+      </article>
+      <article class="card" data-tags="js">
+        <a class="card-media preview" href="images/projects/photo-gallery-1280.jpg" data-title="Photo Gallery" data-site="https://ashrafishankulov5-ops.github.io/samarkand/gallery/" aria-label="Enlarge the screenshot of Photo Gallery">
+          <img src="images/projects/photo-gallery-640.jpg" alt="Screenshot of the Photo Gallery site" width="640" height="400" loading="lazy">
+        </a>
+        <div class="card-body">
+          <p class="card-course">Interactivity with JavaScript</p>
+          <h2>Photo Gallery</h2>
+          <p>Hover over a thumbnail and it appears in the big frame: my first functions and mouse events.</p>
+          <p class="card-course">JavaScript</p>
+          <a class="card-link" href="https://ashrafishankulov5-ops.github.io/samarkand/gallery/">View site<span class="visually-hidden">: Photo Gallery</span> <span aria-hidden="true">»</span></a>
+        </div>
+      </article>
+      <article class="card" data-tags="js">
+        <a class="card-media preview" href="images/projects/accessible-gallery-1280.jpg" data-title="Accessible Gallery" data-site="https://ashrafishankulov5-ops.github.io/samarkand/gallery-final/" aria-label="Enlarge the screenshot of Accessible Gallery">
+          <img src="images/projects/accessible-gallery-640.jpg" alt="Screenshot of the Accessible Gallery site" width="640" height="400" loading="lazy">
+        </a>
+        <div class="card-body">
+          <p class="card-course">Interactivity with JavaScript</p>
+          <h2>Accessible Gallery</h2>
+          <p>The same idea for keyboard users too: tabindex added in a loop, focus and blur events, alt text on every image.</p>
+          <p class="card-course">JavaScript</p>
+          <a class="card-link" href="https://ashrafishankulov5-ops.github.io/samarkand/gallery-final/">View site<span class="visually-hidden">: Accessible Gallery</span> <span aria-hidden="true">»</span></a>
+        </div>
+      </article>
+      <article class="card" data-tags="css responsive">
+        <a class="card-media preview" href="images/projects/responsive-colors-1280.jpg" data-title="Responsive Colors" data-site="https://ashrafishankulov5-ops.github.io/samarkand/responsive/" aria-label="Enlarge the screenshot of Responsive Colors">
+          <img src="images/projects/responsive-colors-640.jpg" alt="Screenshot of the Responsive Colors site" width="640" height="400" loading="lazy">
+        </a>
+        <div class="card-body">
+          <p class="card-course">Advanced Styling with Responsive Design</p>
+          <h2>Responsive Colors</h2>
+          <p>Two media queries turn one column of colors into two on tablets and three on large screens.</p>
+          <p class="card-course">CSS · Responsive</p>
+          <a class="card-link" href="https://ashrafishankulov5-ops.github.io/samarkand/responsive/">View site<span class="visually-hidden">: Responsive Colors</span> <span aria-hidden="true">»</span></a>
+        </div>
+      </article>
+      <article class="card" data-tags="css responsive">
+        <a class="card-media preview" href="images/projects/colors-of-samarkand-1280.jpg" data-title="Colors of Samarkand" data-site="https://ashrafishankulov5-ops.github.io/samarkand/colors/" aria-label="Enlarge the screenshot of Colors of Samarkand">
+          <img src="images/projects/colors-of-samarkand-640.jpg" alt="Screenshot of the Colors of Samarkand site" width="640" height="400" loading="lazy">
+        </a>
+        <div class="card-body">
+          <p class="card-course">Advanced Styling with Responsive Design</p>
+          <h2>Colors of Samarkand</h2>
+          <p>A mobile-first grid with round figures on tablets, plus dark colors and reduced motion when the visitor asks for them.</p>
+          <p class="card-course">CSS · Responsive</p>
+          <a class="card-link" href="https://ashrafishankulov5-ops.github.io/samarkand/colors/">View site<span class="visually-hidden">: Colors of Samarkand</span> <span aria-hidden="true">»</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <figure>
+      <img src="images/projects/colors-of-samarkand-1280.jpg" alt="Screenshot of the Colors of Samarkand site" width="1280" height="800" loading="lazy">
+      <figcaption>
+        <h2 id="lightbox-title">Colors of Samarkand</h2>
+        <a id="lightbox-link" href="https://ashrafishankulov5-ops.github.io/samarkand/colors/">Visit the live site <span aria-hidden="true">»</span></a>
+      </figcaption>
+    </figure>
+    <button class="lightbox-close" type="button" autofocus><span aria-hidden="true">×</span><span class="visually-hidden">Close the preview</span></button>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Ashraf Ishonkulov · <a href="https://github.com/ashrafishankulov5-ops/samarkand">Code on GitHub</a></p>
+      <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+
+</html>

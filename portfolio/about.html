@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Ashraf Ishonkulov and the skills behind this web design portfolio.">
+  <title>About — Samarkand in Code</title>
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&amp;family=PT+Sans:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="64" height="64"> Samarkand in Code</a>
+      <button class="icon-button theme-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        <span class="visually-hidden">Dark theme</span>
+      </button>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7H20M4 12H20M4 17H20"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <h1>About me</h1>
+    <p class="intro">I'm Ashraf Ishonkulov, a PhD candidate in pedagogy from Samarkand, Uzbekistan. In the Web Design for Everybody specialization from the University of Michigan I learned to build websites from scratch. These are the skills behind my projects.</p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-media"><img src="images/skill-html.svg" alt="" width="640" height="400"></div>
+        <div class="card-body">
+          <p class="card-course">Course 1</p>
+          <h2>Introduction to HTML5</h2>
+          <p>Semantic structure, lists, images and links, and checking every page with the W3C validator.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="images/skill-css.svg" alt="" width="640" height="400"></div>
+        <div class="card-body">
+          <p class="card-course">Course 2</p>
+          <h2>Introduction to CSS3</h2>
+          <p>Selectors, the box model, flexbox and grid, pseudo-classes and transitions.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="images/skill-js.svg" alt="" width="640" height="400"></div>
+        <div class="card-body">
+          <p class="card-course">Course 3</p>
+          <h2>Interactivity with JavaScript</h2>
+          <p>Functions, events and loops that change the page while you use it.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="images/skill-responsive.svg" alt="" width="640" height="400"></div>
+        <div class="card-body">
+          <p class="card-course">Course 4</p>
+          <h2>Advanced Styling with Responsive Design</h2>
+          <p>Mobile-first layouts, media queries and respect for dark mode and reduced motion.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="images/skill-a11y.svg" alt="" width="640" height="400"></div>
+        <div class="card-body">
+          <p class="card-course">In every course</p>
+          <h2>Accessibility and testing</h2>
+          <p>Alt text, keyboard focus, skip links and color contrast, checked with WAVE and axe.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media"><img src="images/skill-capstone.svg" alt="" width="640" height="400"></div>
+        <div class="card-body">
+          <p class="card-course">Course 5</p>
+          <h2>Web Design for Everybody Capstone</h2>
+          <p>Wireframes for three screen sizes and this portfolio with four extra features.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Ashraf Ishonkulov · <a href="https://github.com/ashrafishankulov5-ops/samarkand">Code on GitHub</a></p>
+      <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+
+</html>

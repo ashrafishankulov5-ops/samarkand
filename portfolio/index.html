@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ashraf Ishonkulov's web design portfolio: websites about Samarkand built with HTML, CSS and JavaScript.">
+  <title>Samarkand in Code — web design portfolio</title>
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&amp;family=PT+Sans:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="64" height="64"> Samarkand in Code</a>
+      <button class="icon-button theme-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        <span class="visually-hidden">Dark theme</span>
+      </button>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7H20M4 12H20M4 17H20"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-img" src="images/skyline.svg" alt="" width="1600" height="560">
+      <div class="hero-panel">
+        <h1 id="hero-title">Samarkand in Code</h1>
+        <p>A portfolio of the websites I built in the Web Design for Everybody specialization. Most of them are about my city, Samarkand.</p>
+        <a class="button" href="projects.html">See projects</a>
+      </div>
+    </section>
+
+    <section class="section featured" aria-labelledby="featured-title">
+      <h2 id="featured-title">Featured projects</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-media"><img src="images/projects/colors-of-samarkand-640.jpg" alt="Screenshot of the Colors of Samarkand site" width="640" height="400" loading="lazy"></div>
+          <div class="card-body">
+            <p class="card-course">Advanced Styling with Responsive Design</p>
+            <h3>Colors of Samarkand</h3>
+            <p>A mobile-first grid with round figures on tablets, plus dark colors and reduced motion when the visitor asks for them.</p>
+            <a class="card-link" href="https://ashrafishankulov5-ops.github.io/samarkand/colors/">View site<span class="visually-hidden">: Colors of Samarkand</span> <span aria-hidden="true">»</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="images/projects/accessible-gallery-640.jpg" alt="Screenshot of the Accessible Gallery site" width="640" height="400" loading="lazy"></div>
+          <div class="card-body">
+            <p class="card-course">Interactivity with JavaScript</p>
+            <h3>Accessible Gallery</h3>
+            <p>The same idea for keyboard users too: tabindex added in a loop, focus and blur events, alt text on every image.</p>
+            <a class="card-link" href="https://ashrafishankulov5-ops.github.io/samarkand/gallery-final/">View site<span class="visually-hidden">: Accessible Gallery</span> <span aria-hidden="true">»</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="images/projects/sights-taste-640.jpg" alt="Screenshot of the Sights &amp; Taste site" width="640" height="400" loading="lazy"></div>
+          <div class="card-body">
+            <p class="card-course">Introduction to CSS3</p>
+            <h3>Sights &amp; Taste</h3>
+            <p>Three pages with one style sheet: a skip link, grid and flexbox layouts, hover effects and nth-child.</p>
+            <a class="card-link" href="https://ashrafishankulov5-ops.github.io/samarkand/css-final/">View site<span class="visually-hidden">: Sights &amp; Taste</span> <span aria-hidden="true">»</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about-strip" aria-labelledby="about-title">
+      <img class="avatar" src="images/avatar.svg" alt="" width="600" height="600">
+      <div class="about-text">
+        <h2 id="about-title">About me</h2>
+        <p>I'm Ashraf Ishonkulov, a PhD candidate in pedagogy from Samarkand, Uzbekistan. Here I collect the websites I built while learning HTML, CSS and JavaScript.</p>
+      </div>
+      <a class="more" href="about.html">More about me <span aria-hidden="true">»</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Ashraf Ishonkulov · <a href="https://github.com/ashrafishankulov5-ops/samarkand">Code on GitHub</a></p>
+      <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+
+</html>
